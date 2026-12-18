@@ -48,17 +48,27 @@ function drawTags() {
   $('#tags').replaceChildren(...[...gone, ...allTags].map((t) => tagButton(t.tag, t.count)), clear);
 }
 
-// Cards leave out links; the player shows the provenance in full.
-const shortProvenance = (text) => text.replace(/:?\s*https?:\/\/\S+/g, '').trim() || text;
+// Makes addresses clickable, with or without https://. Cards show only the site's name.
+const ADDRESS = /((?<![\w@.-])(?:https?:\/\/[^\s]+|(?:[a-z0-9-]+\.)+[a-z]{2,}(?![\w@-])(?:\/[^\s]*)?))/i;
+
+function withLinks(text, short = false) {
+  return text.split(ADDRESS).flatMap((part, i) => {
+    if (i % 2 === 0) return [part];
+    const address = part.replace(/[.,;:!?]+$/, '');
+    const href = /^https?:/i.test(address) ? address : `https://${address}`;
+    if (!URL.canParse(href)) return [part];
+    return [el('a', { href, target: '_blank', rel: 'noopener noreferrer',
+      textContent: short ? new URL(href).hostname.replace(/^www\./, '') : address }), part.slice(address.length)];
+  });
+}
 
 function card(video) {
   const frame = el('div', { className: 'frame' });
   if (video.poster) frame.append(el('img', { src: video.poster, alt: '', loading: 'lazy' }));
   if (video.duration) frame.append(el('span', { className: 'length', textContent: time(video.duration) }));
-  const button = el('button', { className: 'card' }, frame,
+  const button = el('button', { className: 'card-open' }, frame,
     el('span', { className: 'title', textContent: video.title }),
-    el('span', { className: 'card-tags', textContent: video.tags.join(' · ') }),
-    el('span', { className: 'card-provenance', textContent: `FROM: ${shortProvenance(video.provenance)}` }));
+    el('span', { className: 'card-tags', textContent: video.tags.join(' · ') }));
   button.onclick = () => {
     history.pushState(null, '', pageUrl(video.id));
     open(video);
@@ -78,7 +88,8 @@ function card(video) {
     const preview = frame.querySelector('video');
     if (preview) { preview.removeAttribute('src'); preview.load(); preview.remove(); }
   };
-  return button;
+  return el('div', { className: 'card' }, button,
+    el('div', { className: 'card-provenance' }, 'MADE WITH: ', ...withLinks(video.provenance, true)));
 }
 
 async function load(append) {
@@ -105,12 +116,6 @@ function search() {
   history.replaceState(null, '', pageUrl(openId));
   drawTags();
   return load(false);
-}
-
-// Links in the provenance are made clickable.
-function withLinks(text) {
-  return text.split(/(https?:\/\/\S+)/).map((part, i) =>
-    i % 2 ? el('a', { href: part, target: '_blank', rel: 'noopener noreferrer', textContent: part }) : part);
 }
 
 function open(video) {

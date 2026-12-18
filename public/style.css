@@ -43,14 +43,15 @@ input::placeholder { color: var(--muted); }
 main { padding: 1rem 1.5rem 3rem; }
 .status { margin: 0 0 1rem; color: var(--muted); font-size: .875rem; min-height: 1.3em; }
 .grid { display: grid; gap: 1.75rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-.card { display: flex; flex-direction: column; min-width: 0; padding: 0; background: none; border: 0; text-align: left; border-radius: 10px; }
+.card { min-width: 0; }
+.card-open { display: flex; flex-direction: column; width: 100%; padding: 0; background: none; border: 0; text-align: left; border-radius: 10px; }
 .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--raised); border-radius: 10px; }
 .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .frame video { opacity: 0; transition: opacity .2s; }
 .frame video.on { opacity: 1; }
 .length { position: absolute; z-index: 1; right: .5rem; bottom: .5rem; padding: 0 .4rem; background: #000b; border-radius: 4px; font-size: .75rem; }
 .title { margin-top: .6rem; font-weight: 550; overflow-wrap: anywhere; }
-.card:hover .title { color: var(--accent); }
+.card-open:hover .title { color: var(--accent); }
 .card-tags { color: var(--muted); font-size: .875rem; }
 .card-provenance { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; margin-top: .15rem; color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
 .more { display: block; margin: 2rem auto 0; }
