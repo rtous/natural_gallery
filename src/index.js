@@ -1,4 +1,5 @@
 import { checkPassword, currentUser, endSession, hashPassword, startSession } from './auth.js';
+import { readStats, recordEvent } from './stats.js';
 import { cleanTags, DEFAULT_PROVENANCE, normalize, searchText } from './text.js';
 
 const PAGE = 24;
@@ -84,6 +85,16 @@ async function route(request, env, url) {
   if (method === 'DELETE' && (m = path.match(/^\/api\/videos\/([\w-]+)$/))) {
     await requireAdmin(request, env, url);
     return deleteVideo(env, m[1]);
+  }
+  if (method === 'POST' && path === '/api/event') {
+    const event = await readJson(request);
+    const user = await currentUser(env, request, url);
+    if (user?.role !== 'admin') await recordEvent(env, request, event);
+    return json({ ok: true });
+  }
+  if (method === 'GET' && path === '/api/admin/stats') {
+    await requireAdmin(request, env, url);
+    return json(await readStats(env, Number(url.searchParams.get('days'))));
   }
   if (method === 'GET' && path === '/api/admin/videos') {
     await requireAdmin(request, env, url);

@@ -2,7 +2,8 @@
 //   node scripts/seed.mjs --prepare   download and convert into .seed/
 //   node scripts/seed.mjs --local     load into the local dev database and bucket
 //   node scripts/seed.mjs --remote    load into the live site
-// Needs ffmpeg. Safe to repeat: clips already present are left alone.
+// Add clip ids to load only those: node scripts/seed.mjs --remote seed-lower-falls
+// Needs ffmpeg. Clips already present are left alone, but without ids, any that an administrator removed come back.
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile, rename, stat } from 'node:fs/promises';
@@ -18,7 +19,9 @@ if (!['--prepare', '--local', '--remote'].includes(mode)) {
   console.error('Use --prepare, --local or --remote');
   process.exit(1);
 }
-const videos = JSON.parse(await readFile(`${root}seed/videos.json`, 'utf8'));
+const only = process.argv.slice(3);
+const videos = JSON.parse(await readFile(`${root}seed/videos.json`, 'utf8'))
+  .filter((v) => !only.length || only.includes(v.id));
 await mkdir(dir, { recursive: true });
 
 async function each(list, limit, fn) {

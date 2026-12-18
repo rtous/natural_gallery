@@ -35,6 +35,12 @@ so prefer MP4 (H.264), which plays in every browser. Thumbnails are made in the 
 The sample videos in `seed/videos.json` come from Wikimedia Commons and are public domain or CC BY.
 Author, licence and source are in each one's provenance.
 
+## Stats
+
+The admin page shows visitors per day, the tags chosen most and the videos opened most. `src/stats.js` counts them
+without cookies: a visitor is a hash of IP address and browser with a random salt that is deleted the next day.
+Administrators and known bots are not counted. Days are in Madrid time.
+
 ## Legal pages
 
 `public/terms.html`, `privacy.html`, `cookies.html` and `copyright.html`. Update them when the site starts to

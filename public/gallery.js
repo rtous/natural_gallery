@@ -1,5 +1,5 @@
 import './age.js';
-import { $, api, el, showAccount, time } from './common.js';
+import { $, api, el, showAccount, time, track } from './common.js';
 
 const state = { q: '', tags: new Set(), videos: [], total: 0 };
 const player = $('#player');
@@ -29,7 +29,11 @@ function tagButton(tag, count) {
   const button = el('button', { className: 'tag', textContent: tag }, count ? el('span', { textContent: count }) : null);
   button.setAttribute('aria-pressed', state.tags.has(tag));
   button.onclick = () => {
-    state.tags.has(tag) ? state.tags.delete(tag) : state.tags.add(tag);
+    if (state.tags.has(tag)) state.tags.delete(tag);
+    else {
+      state.tags.add(tag);
+      track('tag', tag);
+    }
     if (player.open) player.close();
     search();
   };
@@ -54,7 +58,7 @@ function card(video) {
   const button = el('button', { className: 'card' }, frame,
     el('span', { className: 'title', textContent: video.title }),
     el('span', { className: 'card-tags', textContent: video.tags.join(' · ') }),
-    el('span', { className: 'card-provenance', textContent: shortProvenance(video.provenance) }));
+    el('span', { className: 'card-provenance', textContent: `FROM: ${shortProvenance(video.provenance)}` }));
   button.onclick = () => {
     history.pushState(null, '', pageUrl(video.id));
     open(video);
@@ -110,6 +114,7 @@ function withLinks(text) {
 }
 
 function open(video) {
+  track('video', video.id);
   playerVideo.poster = video.poster ?? '';
   playerVideo.src = video.video;
   $('#player-title').textContent = video.title;
@@ -150,6 +155,7 @@ onpopstate = () => {
 };
 
 const first = readUrl();
+track('visit');
 showAccount();
 api('/api/tags').then((d) => { allTags = d.tags; drawTags(); }).catch(() => {});
 load(false);

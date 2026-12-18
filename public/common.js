@@ -18,6 +18,9 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
   return data;
 }
 
+// For the admin's stats. Failing to count must never disturb the visitor.
+export const track = (type, key) => { api('/api/event', { method: 'POST', body: { type, key } }).catch(() => {}); };
+
 export const time = (seconds) => {
   const s = Math.max(1, Math.round(seconds));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;

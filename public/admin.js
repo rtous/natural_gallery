@@ -1,5 +1,6 @@
 import './age.js';
 import { $, api, el, showAccount, time } from './common.js';
+import { showStats } from './stats.js';
 
 const MAX = 95 * 1024 * 1024;
 const TYPES = { mp4: 'video/mp4', m4v: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime' };
@@ -151,4 +152,5 @@ if (user?.role !== 'admin') location.replace(user ? '/' : '/login');
 else {
   $('main').hidden = false;
   refresh();
+  showStats();
 }

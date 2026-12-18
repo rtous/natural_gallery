@@ -130,6 +130,32 @@ test('upload, search, play and remove', async () => {
   assert.equal((await (await call('/api/tags')).json()).tags.length, 2);
 });
 
+test('stats', async () => {
+  const id = await upload({ title: 'Counted', tags: ['counted'] });
+  const event = (type, key, agent = 'Browser A', cookie) =>
+    call('/api/event', { method: 'POST', body: { type, key }, cookie, headers: { 'User-Agent': agent } });
+  await event('visit');
+  await event('visit');
+  await event('visit', undefined, 'Browser B', visitor);
+  await event('visit', undefined, 'Googlebot/2.1');
+  await event('visit', undefined, 'Browser C', admin);
+  await event('tag', 'counted');
+  await event('tag', 'counted');
+  await event('tag', 'no such tag');
+  await event('video', id);
+  await event('video', 'no-such-video');
+  await event('nonsense', 'x');
+  const s = await (await call('/api/admin/stats?days=7', { cookie: admin })).json();
+  assert.equal(s.visitors.length, 7);
+  assert.equal(s.visitors.at(-1).n, 2, 'once each, without bots or administrators');
+  assert.equal(s.visitors.at(-1).day, s.since);
+  assert.deepEqual(s.tags, [{ tag: 'counted', n: 2 }]);
+  assert.deepEqual(s.videos, [{ id, title: 'Counted', n: 1 }]);
+  assert.equal(s.opened, 1);
+  assert.equal((await call('/api/admin/stats')).status, 401);
+  assert.equal((await call('/api/admin/stats', { cookie: visitor })).status, 403);
+});
+
 test('repeated sign-in attempts are refused', async () => {
   let status;
   for (let i = 0; i < 12 && status !== 429; i++) {

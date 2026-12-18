@@ -2,10 +2,10 @@ const SESSION_DAYS = 30;
 const ITERATIONS = 100_000; // the most Workers allows
 const enc = new TextEncoder();
 
-const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+export const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-const randomB64 = (n) => b64(crypto.getRandomValues(new Uint8Array(n)));
-const sha256 = (s) => crypto.subtle.digest('SHA-256', enc.encode(s));
+export const randomB64 = (n) => b64(crypto.getRandomValues(new Uint8Array(n)));
+export const sha256 = (s) => crypto.subtle.digest('SHA-256', enc.encode(s));
 
 async function derive(password, salt) {
   const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
