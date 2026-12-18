@@ -1,0 +1,17 @@
+{
+  "name": "natural-gallery",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "dev": "wrangler d1 migrations apply natural-gallery --local && wrangler dev",
+    "test": "node --test",
+    "deploy": "wrangler d1 migrations apply natural-gallery --remote && wrangler deploy",
+    "seed": "node scripts/seed.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

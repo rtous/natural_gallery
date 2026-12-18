@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Admin – Singular Videos</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Singular Videos</a>
+    
+    <nav id="account"></nav>
+  </header>
+  <main class="admin" hidden>
+    <section>
+      <h1>Upload a video</h1>
+      <form id="form" class="panel">
+        <label class="drop">
+          <input name="file" type="file" accept="video/mp4,video/webm,video/quicktime" required>
+          <small>MP4, WebM or MOV, up to 95 MB. MP4 (H.264) plays in every browser.</small>
+        </label>
+        <video id="preview" muted playsinline hidden></video>
+        <label>Title <input name="title" maxlength="200" required></label>
+        <label>Tags <input name="tags" placeholder="ocean, waves, beach"><small>Separate tags with commas.</small></label>
+        <div id="suggestions" class="tags"></div>
+        <label>Provenance <input name="provenance" maxlength="1000" value="UNDISCLOSED"></label>
+        <progress id="progress" max="1" value="0" hidden></progress>
+        <p id="message" role="status"></p>
+        <button class="button primary">Upload</button>
+      </form>
+    </section>
+    <section>
+      <h1>Videos <span id="count" class="muted"></span></h1>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <a href="/terms">Terms of use</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/cookies">Cookies</a>
+    <a href="/copyright">Copyright</a>
+    <a href="mailto:contact@singularvideos.com">Contact</a>
+  </footer>
+</body>
+</html>

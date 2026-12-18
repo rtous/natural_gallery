@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Singular Videos</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/gallery.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Singular Videos</a>
+    <input id="q" type="search" placeholder="Search videos" aria-label="Search videos" autocomplete="off">
+    <nav id="account"></nav>
+  </header>
+  <div id="tags" class="tags" role="group" aria-label="Filter by tag"></div>
+  <main>
+    <p id="status" class="status" role="status"></p>
+    <div id="grid" class="grid"></div>
+    <button id="more" class="button more" hidden>Show more</button>
+  </main>
+  <dialog id="player" aria-labelledby="player-title">
+    <button id="close" class="close" aria-label="Close">×</button>
+    <video controls playsinline></video>
+    <div class="details">
+      <h2 id="player-title"></h2>
+      <div class="tags" id="player-tags"></div>
+      <p class="provenance"><span>Provenance</span> <span id="player-provenance"></span></p>
+    </div>
+  </dialog>
+  <footer class="foot">
+    <a href="/terms">Terms of use</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/cookies">Cookies</a>
+    <a href="/copyright">Copyright</a>
+    <a href="mailto:contact@singularvideos.com">Contact</a>
+  </footer>
+</body>
+</html>

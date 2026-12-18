@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Sign in – Singular Videos</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/login.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Singular Videos</a>
+    
+    <nav id="account"></nav>
+  </header>
+  <main class="narrow">
+    <h1 id="heading">Sign in</h1>
+    <form id="form" class="panel">
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="agree" class="muted" hidden><small>By signing up you accept the <a href="/terms">terms of use</a> and confirm you have read the <a href="/privacy">privacy policy</a>.</small></p>
+      <p id="error" class="error" role="alert"></p>
+      <button class="button primary">Sign in</button>
+    </form>
+    <p class="muted"><span id="switch-text"></span> <a id="switch"></a></p>
+  </main>
+  <footer class="foot">
+    <a href="/terms">Terms of use</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/cookies">Cookies</a>
+    <a href="/copyright">Copyright</a>
+    <a href="mailto:contact@singularvideos.com">Contact</a>
+  </footer>
+</body>
+</html>
